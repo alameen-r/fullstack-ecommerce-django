@@ -1,0 +1,165 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<!-- ========================= SECTION MAIN (AUTO-SLIDING BANNERS) ========================= -->
+<section class="section-intro padding-y-sm">
+<div class="container">
+
+<div id="vybeCarousel" class="carousel slide" data-ride="carousel" data-interval="3000">
+  
+  <!-- Indicators -->
+  <ol class="carousel-indicators">
+    <li data-target="#vybeCarousel" data-slide-to="0" class="active"></li>
+    <li data-target="#vybeCarousel" data-slide-to="1"></li>
+    <li data-target="#vybeCarousel" data-slide-to="2"></li>
+  </ol>
+
+  <!-- Slides -->
+  <div class="carousel-inner rounded">
+    <div class="carousel-item active">
+      <img src="{% static 'images/banners/denim_banner.jpg' %}" class="d-block w-100" alt="Banner 1">
+    </div>
+
+    <div class="carousel-item">
+      <img src="{% static 'images/banners/cover2.jpg' %}" class="d-block w-100" alt="Banner 2">
+    </div>
+
+    <div class="carousel-item">
+      <img src="{% static 'images/banners/cover1.jpg' %}" class="d-block w-100" alt="Banner 3">
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <a class="carousel-control-prev" href="#vybeCarousel" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+  </a>
+
+  <a class="carousel-control-next" href="#vybeCarousel" role="button" data-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+  </a>
+
+</div>
+
+</div> <!-- container // -->
+</section>
+<!-- ========================= SECTION MAIN END// ========================= -->
+
+<!-- ========================= MOST WANTED CATEGORIES SECTION ========================= -->
+<section class="section-name padding-y-sm">
+<div class="container">
+
+<header class="section-heading">
+	<a href="{% url 'store' %}" class="btn btn-outline-primary float-right">See all</a>
+	<h3 class="section-title">Most Wanted Categories</h3>
+</header>
+
+<div class="row">
+	{% for category in categories %}
+	<div class="col-md-3">
+		<div class="card card-product-grid">
+			<a href="{{ category.get_url }}" class="img-wrap"> 
+				<img src="{{ category.cat_image.url }}"> 
+			</a>
+			<figcaption class="info-wrap text-center">
+				<a href="{{ category.get_url }}" class="title font-weight-bold">{{ category.category_name }}</a>
+			</figcaption>
+		</div>
+	</div>
+	{% endfor %}
+</div>
+
+</div>
+</section>
+<!-- ========================= SECTION END ========================= -->
+
+<!-- ========================= THE VYBE STANDARD SECTION ========================= -->
+<section class="section-name padding-y-sm">
+  <div class="container">
+
+    <header class="section-heading">
+      <h3 class="section-title">The Vybe Standard</h3>
+    </header>
+
+    <div class="row text-center">
+
+      <div class="col-md-4 mb-3">
+        <div class="card card-product-grid h-100">
+          <div class="info-wrap">
+            <h5 class="title font-weight-bold">🚚 Free Shipping on All Orders</h5>
+            <p class="text-muted">Fast, reliable delivery across India — always free.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card card-product-grid h-100">
+          <div class="info-wrap">
+            <h5 class="title font-weight-bold">🌍 Global Fashion, Made in India</h5>
+            <p class="text-muted">World-inspired styles, crafted with Indian precision.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card card-product-grid h-100">
+          <div class="info-wrap">
+            <h5 class="title font-weight-bold">🤝 Trusted by 50K+ Customers</h5>
+            <p class="text-muted">Confidence built through quality, one Vybe at a time.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================= THE VYBE STANDARD SECTION END// ========================= -->
+
+<!-- ========================= SECTION  ========================= -->
+<section class="section-name padding-y-sm">
+<div class="container">
+
+<header class="section-heading">
+	<a href="{% url 'store' %}" class="btn btn-outline-primary float-right">See all</a>
+	<h3 class="section-title">Popular products</h3>
+</header><!-- sect-heading -->
+
+
+<div class="row">
+	{% for product in products %}
+	<div class="col-md-3">
+		<div class="card card-product-grid">
+			<a href="{{ product.get_url }}" class="img-wrap"> <img src="{{ product.images.url }}"> </a>
+			
+			<figcaption class="info-wrap">
+				<a href="{{ product.get_url }}" class="title">{{ product.product_name }}</a>
+				<div class="price mt-1">₹ {{ product.price }}</div> 
+				<div class="rating-star">
+					<span>
+						<i class="fa fa-star{% if product.averageReview < 0.5 %}-o{% elif product.averageReview >= 0.5 and product.averageReview < 1 %}-half-o {% endif %}" aria-hidden="true"></i>
+						<i class="fa fa-star{% if product.averageReview < 1.5 %}-o{% elif product.averageReview >= 1.5 and product.averageReview < 2 %}-half-o {% endif %}" aria-hidden="true"></i>
+						<i class="fa fa-star{% if product.averageReview < 2.5 %}-o{% elif product.averageReview >= 2.5 and product.averageReview < 3 %}-half-o {% endif %}" aria-hidden="true"></i>
+						<i class="fa fa-star{% if product.averageReview < 3.5 %}-o{% elif product.averageReview >= 3.5 and product.averageReview < 4 %}-half-o {% endif %}" aria-hidden="true"></i>
+						<i class="fa fa-star{% if product.averageReview < 4.5 %}-o{% elif product.averageReview >= 4.5 and product.averageReview < 5 %}-half-o {% endif %}" aria-hidden="true"></i>
+						</span>
+				</div>
+			</figcaption>
+		</div>
+	</div> <!-- col.// -->
+	{% endfor %}
+</div> <!-- row.// -->
+
+</div><!-- container // -->
+</section>
+<!-- ========================= SECTION  END// ========================= -->
+
+</body>
+</html>
+
+{% endblock %}

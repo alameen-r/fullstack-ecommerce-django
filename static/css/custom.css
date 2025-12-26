@@ -1,0 +1,158 @@
+/* Hide Radio button */
+.rate > input{
+  display: none;
+}
+
+.rate{
+  display: inline-block;;
+  border: 0;
+}
+
+.rate > label{
+  float: right;
+}
+
+/* Showing the stars */
+.rate > label:before{
+  display: inline-block;
+  font-size: 1.1rem;
+  font-family: FontAwesome;
+  content: "\f005";
+  margin:0;
+  padding:0.3rem .2rem;
+  cursor: pointer;
+}
+
+/* Half star */
+.rate .half:before{
+  content: "\f089";
+  position: absolute;
+  padding-right: 0;
+}
+
+/* Click and hover */
+input:checked ~ label, label:hover ~ label{
+  color: #ffb503;
+}
+
+/* hover hightlight */
+input:checked + label:hover, input:checked ~ label:hover,input:checked ~ label:hover ~ label,
+label:hover ~ input:checked ~ label{
+  color: #cc9000;
+}
+
+.rating-star i{
+  color: #ffb503 !important;
+}
+
+ul.thumb{
+  margin:0 auto;
+  padding: 0;
+  float: left;
+}
+ul.thumb li{
+  list-style: none;
+  margin: 10px;
+}
+ul.thumb li img{
+  width: 80px;
+  height: 80px;
+  border: 1px solid grey;
+}
+
+/* ---- FOOTER ---- */
+
+.footer-bg {
+    background: #f8f9fa; /* mild grey */
+}
+
+.footer-logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.footer-title {
+    font-weight: 600;
+    color: #212529;
+}
+
+/* LINKS */
+.footer-links li {
+    margin-bottom: 6px;
+}
+
+.footer-links a {
+    color: #4a4a4a;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #3167eb;
+}
+
+/* SOCIAL ICONS */
+.footer-social-wrap {
+    display: flex;
+    gap: 20px; /* spacing between icons */
+}
+
+.footer-social i {
+    font-size: 26px;  /* bigger icons */
+    color: #212529;
+    transition: 0.2s ease-in-out;
+}
+
+.footer-social i:hover {
+    color: #3167eb;
+    transform: scale(1.15);
+}
+
+/* Contact Icons */
+.footer-contact-icon {
+    color: #212529;
+    text-decoration: none;
+}
+
+.footer-contact-icon i {
+    font-size: 20px;
+    margin-right: 6px;
+}
+
+.footer-contact-icon:hover {
+    color: #3167eb;
+}
+
+.footer-dev-bar {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    margin-top: 10px;
+    border-top: 1px solid #e3e3e3;
+    color: #6c757d;
+    font-size: 14px;
+    background: #f9fafb; /* very mild grey */
+}
+
+.footer-dev-bar a {
+    color: #3167eb;
+    text-decoration: none;
+}
+
+.footer-dev-bar a:hover {
+    text-decoration: underline;
+}
+
+.footer-location {
+    font-weight: 500;
+}
+
+.card.card-product-grid {
+    margin-bottom: 10px !important; /* reduce big gap */
+}
+
+/* link scroll smoooth */
+html {
+    scroll-behavior: smooth;
+}
